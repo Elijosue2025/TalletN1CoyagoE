@@ -1,0 +1,357 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TalletN1CoyagoE.MainPage">
+
+    <Grid>
+        <!-- Contenido Principal -->
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Header -->
+                <Frame BackgroundColor="#003366" 
+                       Padding="20" 
+                       CornerRadius="10"
+                       HasShadow="True">
+                    <Label Text="FASE A - GRADO"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                </Frame>
+
+                <!-- Formulario -->
+                <Frame BackgroundColor="White" 
+                       Padding="20" 
+                       CornerRadius="10"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="Formulario de registro"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#003366"
+                               HorizontalOptions="Center"/>
+
+                        <Label Text="Complete la siguiente información para realizar su inscripción."
+                               FontSize="14"
+                               TextColor="#555555"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,20"/>
+
+                        <!-- Datos Personales -->
+                        <Frame BorderColor="LightGray" 
+                               Padding="15" 
+                               CornerRadius="5"
+                               HasShadow="False">
+                            <VerticalStackLayout Spacing="15">
+
+                                <Label Text="Datos Personales"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#003366"/>
+
+                                <!-- Identificación -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Picker x:Name="pickerTipoId"
+                                                Title="Tipo de Identificación"
+                                                TitleColor="#003366"
+                                                TextColor="#000000"
+                                                SelectedIndex="0">
+                                            <Picker.Items>
+                                                <x:String>CÉDULA</x:String>
+                                                <x:String>PASAPORTE</x:String>
+                                                <x:String>RUC</x:String>
+                                            </Picker.Items>
+                                        </Picker>
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Entry x:Name="entryNumeroId"
+                                               Placeholder="Número"
+                                               PlaceholderColor="#999999"
+                                               TextColor="#000000"
+                                               Keyboard="Numeric"
+                                               TextChanged="OnNumeroIdTextChanged"/>
+                                        <Label x:Name="lblErrorNumeroId"
+                                               Text="Solo números"
+                                               TextColor="Red"
+                                               FontSize="12"
+                                               IsVisible="False"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <!-- Apellidos -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Entry x:Name="entryApellidoPaterno"
+                                               Placeholder="Apellido Paterno"
+                                               PlaceholderColor="#999999"
+                                               TextColor="#000000"
+                                               TextChanged="OnApellidoPaternoTextChanged"/>
+                                        <Label x:Name="lblErrorPaterno"
+                                               Text="Solo letras"
+                                               TextColor="Red"
+                                               FontSize="12"
+                                               IsVisible="False"/>
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Entry x:Name="entryApellidoMaterno"
+                                               Placeholder="Apellido Materno"
+                                               PlaceholderColor="#999999"
+                                               TextColor="#000000"
+                                               TextChanged="OnApellidoMaternoTextChanged"/>
+                                        <Label x:Name="lblErrorMaterno"
+                                               Text="Solo letras"
+                                               TextColor="Red"
+                                               FontSize="12"
+                                               IsVisible="False"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <!-- Nombres completos -->
+                                <VerticalStackLayout>
+                                    <Entry x:Name="entryNombres"
+                                           Placeholder="Nombres completos"
+                                           PlaceholderColor="#999999"
+                                           TextColor="#000000"
+                                           TextChanged="OnNombresTextChanged"/>
+                                    <Label x:Name="lblErrorNombres"
+                                           Text="Solo letras y espacios"
+                                           TextColor="Red"
+                                           FontSize="12"
+                                           IsVisible="False"/>
+                                </VerticalStackLayout>
+
+                                <!-- Teléfono -->
+                                <VerticalStackLayout>
+                                    <Entry x:Name="entryTelefono"
+                                           Placeholder="Teléfono personal"
+                                           PlaceholderColor="#999999"
+                                           TextColor="#000000"
+                                           Keyboard="Numeric"
+                                           TextChanged="OnTelefonoTextChanged"/>
+                                    <Label x:Name="lblErrorTelefono"
+                                           Text="Solo números"
+                                           TextColor="Red"
+                                           FontSize="12"
+                                           IsVisible="False"/>
+                                </VerticalStackLayout>
+
+                                <!-- Correo -->
+                                <VerticalStackLayout>
+                                    <Entry x:Name="entryCorreo"
+                                           Placeholder="Correo personal"
+                                           PlaceholderColor="#999999"
+                                           TextColor="#000000"
+                                           Keyboard="Email"
+                                           TextChanged="OnCorreoTextChanged"/>
+                                    <Label x:Name="lblErrorCorreo"
+                                           Text="Email inválido"
+                                           TextColor="Red"
+                                           FontSize="12"
+                                           IsVisible="False"/>
+                                </VerticalStackLayout>
+
+                                <!-- Confirmar Correo -->
+                                <VerticalStackLayout>
+                                    <Entry x:Name="entryConfirmarCorreo"
+                                           Placeholder="Confirmar correo"
+                                           PlaceholderColor="#999999"
+                                           TextColor="#000000"
+                                           Keyboard="Email"
+                                           TextChanged="OnConfirmarCorreoTextChanged"/>
+                                    <Label x:Name="lblErrorConfirmar"
+                                           Text="Los correos no coinciden"
+                                           TextColor="Red"
+                                           FontSize="12"
+                                           IsVisible="False"/>
+                                    <Label x:Name="lblSuccessConfirmar"
+                                           Text="✓ Correos coinciden"
+                                           TextColor="Green"
+                                           FontSize="12"
+                                           IsVisible="False"/>
+                                </VerticalStackLayout>
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- Datos Académicos -->
+                        <VerticalStackLayout Spacing="15">
+
+                            <Label Text="Datos Académicos"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#003366"
+                                   Margin="0,10,0,0"/>
+
+                            <!-- Carrera -->
+                            <Picker x:Name="pickerCarrera"
+                                    Title="Seleccione Carrera"
+                                    TitleColor="#003366"
+                                    TextColor="#000000">
+                                <Picker.Items>
+                                    <x:String>Ingeniería de Sistemas</x:String>
+                                    <x:String>Ingeniería Industrial</x:String>
+                                    <x:String>Ingeniería Civil</x:String>
+                                    <x:String>Arquitectura</x:String>
+                                    <x:String>Medicina</x:String>
+                                    <x:String>Derecho</x:String>
+                                </Picker.Items>
+                            </Picker>
+
+                            <!-- Modalidad -->
+                            <Picker x:Name="pickerModalidad"
+                                    Title="Seleccione Modalidad"
+                                    TitleColor="#003366"
+                                    TextColor="#000000">
+                                <Picker.Items>
+                                    <x:String>Presencial</x:String>
+                                    <x:String>Semipresencial</x:String>
+                                    <x:String>Virtual</x:String>
+                                </Picker.Items>
+                            </Picker>
+
+                            <!-- Campus -->
+                            <Picker x:Name="pickerCampus"
+                                    Title="Seleccione Campus"
+                                    TitleColor="#003366"
+                                    TextColor="#000000">
+                                <Picker.Items>
+                                    <x:String>Campus Norte</x:String>
+                                    <x:String>Campus Sur</x:String>
+                                    <x:String>Campus Centro</x:String>
+                                </Picker.Items>
+                            </Picker>
+
+                        </VerticalStackLayout>
+
+                        <!-- Botón Enviar -->
+                        <Button x:Name="btnEnviar"
+                                Text="Enviar Inscripción"
+                                BackgroundColor="#003366"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="5"
+                                HeightRequest="50"
+                                Margin="0,20,0,0"
+                                Clicked="OnEnviarClicked"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- MODAL -->
+        <Frame x:Name="modalOverlay"
+               IsVisible="False"
+               BackgroundColor="#80000000"
+               Padding="0"
+               HasShadow="False"
+               CornerRadius="0">
+
+            <Grid>
+                <Frame BackgroundColor="White"
+                       Padding="0"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       WidthRequest="400"
+                       HeightRequest="600"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center">
+
+                    <VerticalStackLayout>
+
+                        <!-- Header del Modal -->
+                        <Frame BackgroundColor="#003366"
+                               Padding="20"
+                               CornerRadius="15,15,0,0"
+                               HasShadow="False">
+                            <Label Text="DATOS ENVIADOS EXITOSAMENTE"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"/>
+                        </Frame>
+
+                        <!-- Contenido del Modal -->
+                        <ScrollView Padding="20" HeightRequest="450">
+                            <VerticalStackLayout Spacing="10" x:Name="modalContent">
+
+                                <Label Text="DATOS PERSONALES"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#003366"
+                                       Margin="0,0,0,10"/>
+
+                                <Grid ColumnDefinitions="Auto,*" RowSpacing="8" ColumnSpacing="10">
+                                    <Label Grid.Row="0" Grid.Column="0" Text="Tipo ID:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="0" Grid.Column="1" x:Name="lblModalTipoId" TextColor="#000000"/>
+
+                                    <Label Grid.Row="1" Grid.Column="0" Text="Número ID:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="1" Grid.Column="1" x:Name="lblModalNumeroId" TextColor="#000000"/>
+
+                                    <Label Grid.Row="2" Grid.Column="0" Text="Apellido Paterno:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="2" Grid.Column="1" x:Name="lblModalPaterno" TextColor="#000000"/>
+
+                                    <Label Grid.Row="3" Grid.Column="0" Text="Apellido Materno:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="3" Grid.Column="1" x:Name="lblModalMaterno" TextColor="#000000"/>
+
+                                    <Label Grid.Row="4" Grid.Column="0" Text="Nombres:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="4" Grid.Column="1" x:Name="lblModalNombres" TextColor="#000000"/>
+
+                                    <Label Grid.Row="5" Grid.Column="0" Text="Teléfono:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="5" Grid.Column="1" x:Name="lblModalTelefono" TextColor="#000000"/>
+
+                                    <Label Grid.Row="6" Grid.Column="0" Text="Correo:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="6" Grid.Column="1" x:Name="lblModalCorreo" TextColor="#000000"/>
+                                </Grid>
+
+                                <BoxView HeightRequest="1" BackgroundColor="LightGray" Margin="0,15,0,15"/>
+
+                                <Label Text="DATOS ACADÉMICOS"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#003366"
+                                       Margin="0,0,0,10"/>
+
+                                <Grid ColumnDefinitions="Auto,*" RowSpacing="8" ColumnSpacing="10">
+                                    <Label Grid.Row="0" Grid.Column="0" Text="Carrera:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="0" Grid.Column="1" x:Name="lblModalCarrera" TextColor="#000000"/>
+
+                                    <Label Grid.Row="1" Grid.Column="0" Text="Modalidad:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="1" Grid.Column="1" x:Name="lblModalModalidad" TextColor="#000000"/>
+
+                                    <Label Grid.Row="2" Grid.Column="0" Text="Campus:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="2" Grid.Column="1" x:Name="lblModalCampus" TextColor="#000000"/>
+
+                                    <Label Grid.Row="3" Grid.Column="0" Text="Fecha:" FontAttributes="Bold" TextColor="#333333"/>
+                                    <Label Grid.Row="3" Grid.Column="1" x:Name="lblModalFecha" TextColor="#000000"/>
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </ScrollView>
+
+                        <!-- Botón Cerrar -->
+                        <Button Text="CERRAR"
+                                BackgroundColor="#003366"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="5"
+                                Margin="20,0,20,20"
+                                HeightRequest="45"
+                                Clicked="OnCerrarModalClicked"/>
+
+                    </VerticalStackLayout>
+
+                </Frame>
+            </Grid>
+
+        </Frame>
+
+    </Grid>
+
+</ContentPage>
